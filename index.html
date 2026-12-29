@@ -5,193 +5,299 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>تنبيه أمني</title>
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;overflow:hidden;background:#03050a;color:#e6edf3;font-family:system-ui,-apple-system,Tahoma,sans-serif}
-canvas#matrix{position:fixed;inset:0;z-index:1;opacity:.25}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{margin:0;height:100%;overflow:hidden;background:#020306;color:#e6edf3;font-family:system-ui,Tahoma,sans-serif}
+canvas{position:fixed;inset:0;z-index:1;opacity:.22}
 
-.card{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center}
-.box{width:min(420px,100%);background:#0c121b;border:1px solid #263447;border-radius:22px;padding:26px 20px;box-shadow:0 20px 70px #000}
-.badge{display:inline-block;background:#3a1212;color:#ff8c8c;border:1px solid #7a2424;padding:6px 14px;border-radius:99px;font-size:13px;margin-bottom:14px;animation:pulse 1s infinite}
-h1{font-size:21px;margin:0 0 10px;line-height:1.5}
-p{color:#9fb0c3;line-height:1.7;margin:0 0 18px;font-size:15px}
-.btn{width:100%;border:0;border-radius:14px;padding:16px;font-size:19px;font-weight:800;background:linear-gradient(135deg,#ef4444,#991b1b);color:#fff;cursor:pointer;box-shadow:0 8px 25px rgba(239,68,68,.4)}
-.btn:active{transform:scale(.97)}
-.small{font-size:12px;color:#64748b;margin-top:14px}
+#card{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:18px;text-align:center}
+.box{width:min(420px,100%);background:#0b1018;border:1px solid #263447;border-radius:20px;padding:24px;box-shadow:0 20px 70px #000}
+.badge{display:inline-block;background:#3a1212;color:#ff8c8c;border:1px solid #7a2424;padding:5px 12px;border-radius:99px;font-size:13px;margin-bottom:12px;animation:pl 1s infinite}
+h1{font-size:20px;margin:0 0 10px}
+p{color:#9fb0c3;line-height:1.6;margin:0 0 16px;font-size:14px}
+.btn{width:100%;border:0;border-radius:14px;padding:15px;font-size:18px;font-weight:800;background:linear-gradient(135deg,#ef4444,#991b1b);color:#fff;cursor:pointer}
+.small{font-size:12px;color:#64748b;margin-top:12px}
 
-#hack{position:fixed;inset:0;z-index:10;display:none;flex-direction:column;align-items:center;justify-content:space-between;padding:14px;background:rgba(2,4,8,.85)}
+#hack{position:fixed;inset:0;z-index:10;display:none;flex-direction:column;align-items:center;justify-content:space-between;padding:10px 12px;background:rgba(1,3,6,.94)}
 #hack.show{display:flex}
-.topbar{width:100%;display:flex;justify-content:space-between;align-items:center;color:#ff3b3b;font-weight:800;font-size:13px;border-bottom:1px solid #2a1212;padding-bottom:8px;font-family:monospace}
-.dot{display:inline-block;width:9px;height:9px;background:#ff2e2e;border-radius:50%;margin-left:6px;box-shadow:0 0 12px #ff2e2e;animation:blink .5s infinite alternate}
+.w{width:min(460px,100%)}
+.top{display:flex;justify-content:space-between;color:#ff3b3b;font:800 12px monospace;border-bottom:1px solid #2a1212;padding-bottom:6px}
+.row{display:flex;align-items:center;gap:8px;margin:4px 0}
+svg{width:82px;height:82px;filter:drop-shadow(0 0 16px red);flex-shrink:0}
+.eye{fill:#ff1e1e;animation:eg .45s infinite alternate}
+@keyframes eg{to{filter:drop-shadow(0 0 14px red)}}
+.title{font-size:14px;font-weight:900;color:#ff2e2e;text-shadow:0 0 10px red;line-height:1.4}
+.sub{font-size:11px;color:#94a3b8;margin-top:3px}
+.panel{width:min(460px,100%);background:#090e16;border:1px solid #3a1e1e;border-radius:12px;padding:7px 10px;margin:2px 0}
+.mh{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;font-weight:800;color:#ff7676;margin-bottom:4px}
+.cnt span{background:#1b1111;border:1px solid #4b1f1f;padding:2px 6px;border-radius:8px;color:#ffb4b4;font:11px monospace;margin-left:4px}
+.cnt b{color:#48ff7a}
+#list{height:86px;overflow:hidden;font:11px "Courier New",monospace;direction:ltr;text-align:left}
+#list div{display:flex;justify-content:space-between;gap:6px;border-bottom:1px dashed #ffffff10;padding:1px 0}
+.ok{color:#48ff7a;white-space:nowrap}
+.msg{color:#cbd5e1}
+.vid{color:#7dd3fc}
+.tr{display:flex;justify-content:space-between;color:#ff6b6b;font:11px monospace;margin-bottom:4px}
+.bar{height:10px;background:#141b25;border-radius:99px;overflow:hidden;border:1px solid #3a2323}
+#fill{height:100%;width:0;background:linear-gradient(90deg,#f11,#fa0,#f11);transition:width .2s}
+#term{width:min(460px,100%);height:54px;overflow:hidden;font:11px "Courier New",monospace;color:#48ff7a;line-height:1.5;text-shadow:0 0 6px #48ff7a88}
+.btns{display:flex;gap:8px;width:min(460px,100%)}
+.btns button{flex:1;border:0;border-radius:10px;padding:10px;font-weight:800;font-size:13px;cursor:pointer}
+.ex{background:#332020;color:#ff9c9c;border:1px solid #6b2b2b}
+.st{background:#1e293b;color:#94a3b8}
 
-.hacker-wrap{position:relative;display:grid;place-items:center;margin:6px 0}
-.hacker-svg{width:150px;height:150px;filter:drop-shadow(0 0 18px rgba(0,255,120,.45))}
-.eye{fill:#ff2e2e;animation:eyeGlow .6s infinite alternate}
-@keyframes eyeGlow{from{opacity:.6}to{opacity:1;filter:drop-shadow(0 0 14px red)}}
-.scanline{position:absolute;width:190px;height:2px;background:linear-gradient(90deg,transparent,#48ff7a,transparent);animation:scan 1.2s linear infinite}
-@keyframes scan{0%{top:0}100%{top:100%}}
+#fl{position:fixed;inset:0;z-index:40;background:#000;opacity:0;pointer-events:none;display:grid;place-items:center;color:#f22;font:15px monospace;text-align:center;padding:20px}
+#fl.off{opacity:1}
+body.dim{filter:brightness(.3) contrast(1.4)}
 
-.term{width:min(460px,100%);height:145px;overflow:hidden;font-family:"Courier New",monospace;font-size:13.5px;line-height:1.75;color:#48ff7a;text-shadow:0 0 8px rgba(72,255,122,.5);text-align:right}
-.term div{animation:fadeIn .12s}
-.term .red{color:#ff5c5c}
-.term .cyan{color:#38bdf8}
-@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+#laugh{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle,#260a0a,#000);padding:20px}
+#laugh.show{display:flex}
+.face{font-size:128px;line-height:1;animation:bo .4s infinite alternate}
+@keyframes bo{from{transform:scale(.9) rotate(-5deg)}to{transform:scale(1.1) rotate(5deg)}}
+#laugh h2{font-size:30px;color:#f33;text-shadow:0 0 20px #f33;margin:8px 0}
+.note{margin-top:10px;padding:10px 14px;border-radius:12px;background:#22c55e22;border:1px solid #22c55e66;color:#86efac;font-size:13.5px;max-width:340px;line-height:1.6}
 
-.progress-wrap{width:min(460px,100%);margin-bottom:4px}
-.bar{height:12px;background:#141d29;border-radius:99px;overflow:hidden;border:1px solid #2a3648}
-#fill{height:100%;width:0;background:linear-gradient(90deg,#ff2e2e,#ff9a00,#48ff7a);transition:width .12s linear}
-.meta{display:flex;justify-content:space-between;font-size:12px;color:#94a3b8;margin-top:6px;font-family:monospace}
-
-#laugh{position:fixed;inset:0;z-index:20;display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;background:radial-gradient(circle,#260a0a,#000)}
-#laugh.show{display:flex;animation:popIn .35s}
-.face{font-size:132px;line-height:1;animation:bounce .4s infinite alternate}
-#laugh h2{font-size:32px;color:#ff3b3b;margin:12px 0 8px;text-shadow:0 0 22px #ff3b3b}
-.note{margin-top:10px;padding:12px 16px;border-radius:14px;background:rgba(34,197,94,.14);border:1px solid rgba(34,197,94,.4);color:#86efac;font-size:14px;max-width:350px;line-height:1.6}
-.again{margin-top:16px;background:#2f81f7;color:#fff;border:0;border-radius:12px;padding:12px 26px;font-size:16px;font-weight:700}
-
-@keyframes pulse{50%{opacity:.5}}
-@keyframes blink{from{opacity:.2}to{opacity:1}}
-@keyframes bounce{from{transform:scale(.9) rotate(-6deg)}to{transform:scale(1.1) rotate(6deg)}}
-@keyframes popIn{from{transform:scale(1.15);filter:invert(1);opacity:0}to{transform:scale(1);filter:none;opacity:1}}
-@keyframes shake{0%,100%{transform:translate(0)}25%{transform:translate(3px,-3px)}50%{transform:translate(-3px,2px)}75%{transform:translate(2px,3px)}}
-body.shake{animation:shake .08s infinite}
+@keyframes pl{50%{opacity:.5}}
+@keyframes sh{25%{transform:translate(3px,-3px)}50%{transform:translate(-3px,2px)}75%{transform:translate(2px,3px)}}
+body.sh{animation:sh .07s infinite}
 </style>
 </head>
 <body>
 
-<canvas id="matrix"></canvas>
+<canvas id="m"></canvas>
 
-<div class="card" id="card">
+<div id="card">
   <div class="box">
-    <div class="badge">⚠️ تنبيه أمني عاجل</div>
-    <h1>تم رصد محاولة وصول غير مصرح بها لجهازك</h1>
-    <p>اضغط على الزر أدناه لبدء الفحص الأمني الفوري.</p>
-    <button class="btn" id="btn">فحص الجهاز الآن</button>
-    <p class="small">صفحة مزاحية — لا يوجد أي اختراق حقيقي</p>
+    <div class="badge">⚠️ تنبيه أمني خطير</div>
+    <h1>تم رصد اختراق نشط لجهازك</h1>
+    <p>اضغط على الزر أدناه لبدء الفحص العاجل قبل سحب الرسائل والفيديوهات.</p>
+    <button class="btn" id="go">فحص الجهاز الآن</button>
+    <p class="small">تم سحب جميع المعلومات</p>
   </div>
 </div>
 
 <div id="hack">
-  <div class="topbar">
-    <span><span class="dot"></span> ROOT ACCESS // BREACH</span>
-    <span id="timer">00:00</span>
+  <div class="w top">
+    <span>● SYSTEM BREACHED // ROOT</span>
+    <span id="tm">متبقي 01:00</span>
   </div>
 
-  <div class="hacker-wrap">
-    <svg class="hacker-svg" viewBox="0 0 200 200">
-      <path d="M100 15 C45 15 25 65 30 120 L45 185 L155 185 L170 120 C175 65 155 15 100 15 Z" fill="#0b111a" stroke="#1e293b" stroke-width="3"/>
-      <path d="M60 80 C60 55 80 45 100 45 C120 45 140 55 140 80 L135 135 C125 155 115 165 100 165 C85 165 75 155 65 135 Z" fill="#131c29" stroke="#334155" stroke-width="2"/>
-      <polygon class="eye" points="70,88 92,95 70,102"/>
-      <polygon class="eye" points="130,88 108,95 130,102"/>
-      <path d="M78 132 Q100 148 122 132" fill="none" stroke="#48ff7a" stroke-width="3" stroke-linecap="round"/>
-      <text x="82" y="68" fill="#48ff7a" font-size="11" font-family="monospace">10101</text>
-      <text x="74" y="122" fill="#38bdf8" font-size="9" font-family="monospace">SYS.HACK</text>
+  <div class="row">
+    <svg viewBox="0 0 200 200">
+      <path d="M100 12C42 12 22 64 28 122L44 186H156L172 122C178 64 158 12 100 12Z" fill="#070b10" stroke="#3a1212" stroke-width="4"/>
+      <path d="M58 78C58 52 78 42 100 42C122 42 142 52 142 78L136 138C126 158 114 168 100 168C86 168 74 158 64 138Z" fill="#0e1520" stroke="#334155" stroke-width="2"/>
+      <polygon class="eye" points="67,88 94,96 67,104"/>
+      <polygon class="eye" points="133,88 106,96 133,104"/>
+      <path d="M74 136Q100 154 126 136" fill="none" stroke="#f11" stroke-width="3.5"/>
+      <text x="72" y="66" fill="#f22" font-size="11" font-family="monospace">1101 0010</text>
     </svg>
-    <div class="scanline"></div>
+    <div>
+      <div class="title" id="at">جاري سحب الرسائل والفيديوهات من هاتفك...</div>
+      <div class="sub" id="as">لا تغلق الصفحة — العملية تستغرق دقيقة</div>
+    </div>
   </div>
 
-  <div class="term" id="term"></div>
-
-  <div class="progress-wrap">
-    <div class="bar"><div id="fill"></div></div>
-    <div class="meta">
-      <span id="pct">0%</span>
-      <span id="devInfo">جاري قراءة الجهاز...</span>
+  <div class="panel">
+    <div class="mh">
+      <span>📥 سحب الرسائل والفيديو</span>
+      <div class="cnt">
+        <span>رسائل: <b id="mc">0</b></span>
+        <span>فيديو: <b id="vc">0</b></span>
+      </div>
     </div>
+    <div id="list"></div>
+  </div>
+
+  <div class="panel">
+    <div class="tr">
+      <span>نقل البيانات: <b id="gb">0.0 GB</b></span>
+      <span id="pc">0%</span>
+    </div>
+    <div class="bar"><div id="fill"></div></div>
+  </div>
+
+  <div id="term"></div>
+
+  <div class="btns">
+    <button class="ex" id="ex">إلغاء ومغادرة</button>
+    <button class="st" id="st">إيقاف السحب</button>
   </div>
 </div>
 
+<div id="fl">⚡ انقطاع في الإشارة...<br><small style="color:#64748b;font-size:12px">محاولة استعادة الاتصال... [محاكاة]</small></div>
+
 <div id="laugh">
-  <div class="face">💀💀</div>
-  <h2>تم اختراقك بالكامل 💀/h2>
-  <p>شفت💀💀💀💀/p>
-  <div class="note">م⏳️⏳️⏳️⏳️⏳️  صور أو رسائل أو بيانات من هاتفك.</div>
-  <button class="again" onclick="location.reload()">إعادة المقلب</button>
+  <div class="face">💀</div>
+  <h2>تم اختراقك 💀💀💀💀</h2>
+  <p>استمرت الدقيقة 😡💀😡💀</p>
+  <div class="note">اختراق حقيقي، تم سحب جميع رسائل أو صور أو فيديوهات. .</div>
+  <button class="btn" style="margin-top:14px;width:auto;padding:10px 26px" onclick="location.reload()">إعادة المقلب</button>
 </div>
 
 <script>
-const cvs=document.getElementById('matrix'),ctx=cvs.getContext('2d');
-let cols=[],fontSize=15;
-function resizeMatrix(){cvs.width=innerWidth;cvs.height=innerHeight;cols=Array(Math.floor(cvs.width/fontSize)).fill(0)}
-resizeMatrix();addEventListener('resize',resizeMatrix);
-const chars='01ABCDEF#$%&*<>01HACK';
-function drawMatrix(){
-  ctx.fillStyle='rgba(3,5,10,0.12)';ctx.fillRect(0,0,cvs.width,cvs.height);
-  ctx.fillStyle='#22c55e';ctx.font=fontSize+'px monospace';
-  for(let i=0;i<cols.length;i++){
-    const t=chars[Math.floor(Math.random()*chars.length)];
-    ctx.fillText(t,i*fontSize,cols[i]*fontSize);
-    if(cols[i]*fontSize>cvs.height&&Math.random()>0.975)cols[i]=0;
-    cols[i]++;
-  }
-}
-setInterval(drawMatrix,55);
+// خلفية Matrix
+const c=document.getElementById('m'),x=c.getContext('2d');let cs=[],fs=14;
+function r(){c.width=innerWidth;c.height=innerHeight;cs=Array(Math.floor(c.width/fs)).fill(0)}r();onresize=r;
+setInterval(()=>{
+  x.fillStyle='rgba(2,3,6,.14)';x.fillRect(0,0,c.width,c.height);
+  x.fillStyle='#1f9d55';x.font=fs+'px monospace';
+  cs.forEach((v,i)=>{
+    x.fillText('01ABCDEF#$%&*<>HACK'[Math.random()*19|0],i*fs,v*fs);
+    if(v*fs>c.height&&Math.random()>.975)cs[i]=0;
+    cs[i]++;
+  });
+},60);
 
-function beep(freq=800,dur=0.08,type='square',vol=0.05){
+// أصوات
+function bp(f=800,d=.08,t='square',v=.05){
   try{
-    const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
-    window._ctx=window._ctx||new C;const c=window._ctx,o=c.createOscillator(),g=c.createGain();
-    o.type=type;o.frequency.value=freq;g.gain.value=vol;o.connect(g);g.connect(c.destination);
-    o.start();g.gain.exponentialRampToValueAtTime(0.0001,c.currentTime+dur);o.stop(c.currentTime+dur+.02);
+    window._a=window._a||new(window.AudioContext||window.webkitAudioContext)();
+    const o=_a.createOscillator(),g=_a.createGain();
+    o.type=t;o.frequency.value=f;g.gain.value=v;
+    o.connect(g);g.connect(_a.destination);
+    o.start();g.gain.exponentialRampToValueAtTime(.0001,_a.currentTime+d);
+    o.stop(_a.currentTime+d+.02);
   }catch(e){}
 }
-function alarmSound(){[950,700,1100,550,950].forEach((f,i)=>setTimeout(()=>beep(f,0.12,'sawtooth',0.06),i*120))}
-function laughSound(){[523,659,784,880,784,659,523,659,880].forEach((f,i)=>setTimeout(()=>beep(f,0.11,'triangle',0.06),i*95))}
 
-const dev=(navigator.platform||'Mobile')+' | '+screen.width+'x'+screen.height;
-const lines=[
-  '> بدء الاتصال بالخادم المشفر...',
-  '> رصد جهاز الضحية: '+dev,
-  '> [CAMERA] جاري تنشيط الكاميرا الأمامية... [محاكاة]',
-  '> الوصول إلى المعرض: /DCIM/Camera... [محاكاة]',
-  '> سحب جهات الاتصال والمحادثات... [محاكاة]',
-  '> تجاوز الحماية وتسجيل شاشة الهاتف... [محاكاة]',
-  '> تشفير الملفات ونقلها إلى السيرفر... [محاكاة]',
-  '> ⚠️ تم السيطرة الكاملة على الهاتف بنجاح ✅',
-  '> جار'
+// بيانات الرسائل والفيديو
+const pool=[
+  ['م','WhatsApp | أحمد: "لا ترسل هذه الصورة لأحد 🤫"'],
+  ['ف','VID_20261230_01.mp4 (62 MB)'],
+  ['م','مجموعة العائلة: "مقطع عشاء الجمعة 🎥"'],
+  ['ف','فيديو_الكاميرا_الأمامية.mp4 (44 MB)'],
+  ['م','تيليجرام | سري: "كلمة المرور الجديدة 8821..."'],
+  ['ف','لقطة_شاشة_سرية.mov (19 MB)'],
+  ['م','[رسالة محذوفة] تم استرجاع 14 رسالة'],
+  ['ف','فيديو_محذوف_من_الدردشة.mp4 (85 MB)'],
+  ['م','سناب شات | لقطة شاشة خاصة'],
+  ['ف','VID_20261229_2314.mp4 (104 MB)'],
+  ['م','إنستغرام | محادثة صوتية 04:12'],
+  ['ف','فيديو_رحلة_2026_HD.mp4 (148 MB)']
 ];
 
-const btn=document.getElementById('btn'),card=document.getElementById('card'),hack=document.getElementById('hack'),laugh=document.getElementById('laugh'),term=document.getElementById('term'),fill=document.getElementById('fill'),pct=document.getElementById('pct'),timer=document.getElementById('timer'),devInfo=document.getElementById('devInfo');
+const tl=[
+  '> تجاوز جدار الحماية... [محاكاة]',
+  '> الوصول للكاميرا الأمامية... [محاكاة]',
+  '> فتح قاعدة بيانات واتساب... [محاكاة]',
+  '> استخراج الرسائل المحذوفة... [محاكاة]',
+  '> سحب الفيديوهات الخاصة... [محاكاة]',
+  '> تشفير ونقل للسيرفر... [محاكاة]',
+  '> ⚠️ السيطرة الكاملة: جاري الإنهاء...'
+];
 
-btn.onclick=()=>{
-  if(navigator.vibrate)navigator.vibrate([200,100,200,100,500]);
-  try{if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}
-  alarmSound();
-  card.style.display='none';
-  hack.classList.add('show');
-  document.body.classList.add('shake');
-  devInfo.textContent=screen.width+'x'+screen.height+' • '+(navigator.language||'ar');
-  let sec=0;
-  const tInt=setInterval(()=>{sec++;timer.textContent='00:'+String(sec).padStart(2,'0')},1000);
-  let idx=0,prog=0;
-  function addLine(){
-    if(idx>=lines.length)return;
-    const d=document.createElement('div');
-    d.textContent=lines[idx];
-    if(idx===2||idx===6||idx===7)d.className='red';
-    else if(idx===1||idx===8)d.className='cyan';
-    term.appendChild(d);
-    beep(1000+idx*70,0.045,'square',0.03);
-    if(navigator.vibrate&&idx%2===0)navigator.vibrate(60);
-    idx++;
+const $=id=>document.getElementById(id);
+const go=$('go'),hack=$('hack'),laugh=$('laugh'),list=$('list'),term=$('term'),fl=$('fl');
+let trap=false,msg=0,vid=0;
+
+// منع إغلاق الصفحة
+onbeforeunload=e=>{
+  if(trap){e.preventDefault();e.returnValue='جاري سحب البيانات... لا تغلق الصفحة!';return e.returnValue;}
+};
+
+// اعتراض زر الرجوع
+onpopstate=()=>{
+  if(trap){
+    history.pushState(null,'',location.href);
+    $('at').textContent='❌ لا يمكن الخروج قبل اكتمال سحب الرسائل والفيديو!';
+    $('as').textContent='انتظر انتهاء العد التنازلي...';
+    bp(380,.15,'sawtooth',.07);
+    if(navigator.vibrate)navigator.vibrate([80,40,80]);
   }
-  addLine();
-  const lineInt=setInterval(addLine,170);
-  const progInt=setInterval(()=>{
-    prog+=Math.random()*14+7;
-    if(prog>100)prog=100;
-    fill.style.width=prog+'%';
-    pct.textContent=Math.floor(prog)+'%';
-    if(prog===100){
-      clearInterval(progInt);clearInterval(lineInt);clearInterval(tInt);
-      if(navigator.vibrate)navigator.vibrate([300,100,300,100,600,100,800]);
-      laughSound();
+};
+
+function block(m){
+  if(!trap)return;
+  $('at').textContent=m;
+  $('as').textContent='محاولة الخروج مرفوضة — السحب قيد التنفيذ';
+  bp(330,.18,'sawtooth',.075);
+  if(navigator.vibrate)navigator.vibrate([120,60,120,60,250]);
+  document.body.classList.add('sh');
+  setTimeout(()=>document.body.classList.remove('sh'),350);
+}
+$('ex').onclick=()=>block('❌ الخروج مرفوض: جاري سحب رسائلك وفيديوهاتك!');
+$('st').onclick=()=>block('⛔ طلب الإيقاف مرفوض: السيرفر يرفض قطع الاتصال!');
+
+go.onclick=()=>{
+  trap=true;
+  try{history.pushState(null,'',location.href)}catch(e){}
+  if(navigator.vibrate)navigator.vibrate([250,100,250,100,600]);
+  try{
+    if(document.documentElement.requestFullscreen)
+      document.documentElement.requestFullscreen().catch(()=>{});
+  }catch(e){}
+
+  [980,620,1120,480].forEach((f,i)=>setTimeout(()=>bp(f,.14,'sawtooth',.06),i*140));
+
+  $('card').style.display='none';
+  hack.classList.add('show');
+  document.body.classList.add('sh');
+
+  const st=Date.now(),TOT=60000;
+  let mi=0,ti=0;
+
+  const tick=setInterval(()=>{
+    const el=Date.now()-st;
+    const rem=Math.max(0,TOT-el);
+    const s=Math.ceil(rem/1000);
+    $('tm').textContent='متبقي '+String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+
+    const p=Math.min(100,Math.round(el/TOT*100));
+    $('fill').style.width=p+'%';
+    $('pc').textContent=p+'%';
+    $('gb').textContent=(24.8*p/100).toFixed(1)+' GB';
+
+    if(el>=TOT){
+      clearInterval(tick);
+      clearInterval(mInt);
+      clearInterval(tInt);
+      clearInterval(fInt);
+      trap=false;
+      fl.classList.remove('off');
+      document.body.classList.remove('dim','sh');
+      if(navigator.vibrate)navigator.vibrate([300,100,300,100,700,100,900]);
+      [523,659,784,880,784,659,523,659,880].forEach((f,i)=>setTimeout(()=>bp(f,.11,'triangle',.06),i*95));
       setTimeout(()=>{
         hack.classList.remove('show');
-        document.body.classList.remove('shake');
         laugh.classList.add('show');
-      },180);
+      },350);
     }
-  },95);
+  },200);
+
+  const mInt=setInterval(()=>{
+    const [k,t]=pool[mi%pool.length];
+    const d=document.createElement('div');
+    d.innerHTML=`<span class="${k==='ف'?'vid':'msg'}">${k==='ف'?'🎬 فيديو':'💬 رسالة'} | ${t}</span><span class="ok">[تم السحب ✓]</span>`;
+    list.appendChild(d);
+    while(list.children.length>8)list.removeChild(list.firstChild);
+    if(k==='م'){msg+=2+(Math.random()*3|0);$('mc').textContent=msg}
+    else{vid++;$('vc').textContent=vid}
+    bp(1150+(mi%5)*60,.04,'square',.025);
+    if(navigator.vibrate&&mi%3===0)navigator.vibrate(40);
+    mi++;
+  },1250);
+
+  const tInt=setInterval(()=>{
+    if(ti>=tl.length)return;
+    const d=document.createElement('div');
+    d.textContent=tl[ti];
+    term.appendChild(d);
+    while(term.children.length>3)term.removeChild(term.firstChild);
+    bp(900+ti*55,.04,'square',.028);
+    ti++;
+  },5800);
+
+  const fInt=setInterval(()=>{
+    if(!trap)return;
+    fl.classList.add('off');
+    document.body.classList.add('dim');
+    bp(160,.2,'sawtooth',.06);
+    if(navigator.vibrate)navigator.vibrate(90);
+    setTimeout(()=>{
+      if(!trap)return;
+      fl.classList.remove('off');
+      document.body.classList.remove('dim');
+    },450);
+  },3800);
 };
 </script>
 </body>
